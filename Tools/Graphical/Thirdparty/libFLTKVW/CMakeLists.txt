@@ -6,14 +6,26 @@ SET(SOURCES
    Flv_Table.cxx)
 
 
+
 FIND_PACKAGE( FLTK REQUIRED)
+
+#FIND_LIBRARY(GLUT  REQUIRED )  # commented out mikerb
+#FIND_LIBRARY(OpenGL REQUIRED ) # commented out mikerb
+
+
+IF(APPLE)
+   INCLUDE_DIRECTORIES ( /System/Library/Frameworks )
+   FIND_LIBRARY(COCOA_LIBRARY Cocoa)
+   SET(EXTRA_MAC_LIBS ${COCOA_LIBRARY} ${GLUT_LIBRARY} ${OpenGL_LIBRARY})
+ENDIF (APPLE)
+
 
 
 ##########################
 # Packages / Dependencies
 set(INCLUDE_ROOTS  
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${FLTK_INCLUDE_DIR} 
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${FLTK_INCLUDE_DIR}/include # mikerb
 )
     
 set(${LIBNAME}_DEPEND_INCLUDE_DIRS
@@ -23,8 +35,11 @@ set(${LIBNAME}_DEPEND_INCLUDE_DIRS
 )
 list(REMOVE_DUPLICATES ${LIBNAME}_DEPEND_INCLUDE_DIRS)
 
+if(UNIX)
+    set(DEPENDENCIES fltk ${COCOA_LIBRARY} ${GLUT_LIBRARY} ${OpenGL_LIBRARY} )
+endif(UNIX)
 
-set(DEPENDENCIES   ${FLTK_LIBRARIES}  )   
+set(DEPENDENCIES ${FLTK_LIBRARIES} ) #mikerb
 
 set(${LIBNAME}_DEPEND_LIBRARIES
     ${DEPENDENCIES}
@@ -60,13 +75,5 @@ list(REMOVE_DUPLICATES ${LIBNAME}_LIBRARIES)
 include_directories(${${LIBNAME}_INCLUDE_DIRS} ${${LIBNAME}_DEPEND_INCLUDE_DIRS})
 add_library(${LIBNAME} ${SOURCES} ${PUBLIC_HEADERS})
 target_link_libraries(${LIBNAME} ${${LIBNAME}_DEPEND_LIBRARIES})
-
-
-
-# install libraries
-INSTALL(TARGETS ${LIBNAME}
-  LIBRARY DESTINATION lib
-  ARCHIVE DESTINATION lib
-)
 
 
