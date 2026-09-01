@@ -35,6 +35,7 @@
 #endif
 
 #include <string>
+#include <cstdio>
 #include "ScopeGrid.h"
 #include <FL/fl_draw.H>
 #include "MOOS/libMOOS/Utils/MOOSUtilityFunctions.h"
@@ -111,8 +112,10 @@ public:
             m_sType = sType;
         }
 
+        //m_sName is a MOOS variable name from the DB, so its length is
+        //chosen by whoever published it
         static char Name[1024];
-        sprintf(Name,"new value for %s is....",m_sName.c_str());
+        snprintf(Name,sizeof(Name),"new value for %s is....",m_sName.c_str());
         ((Fl_Input*)GetByID(POKE))->label(Name);
 
     }
