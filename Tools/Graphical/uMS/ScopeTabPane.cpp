@@ -47,6 +47,8 @@
 #include <FL/Fl_Light_Button.H>
 #include <string>
 #include "ScopeTabPane.h"
+
+#include <cstdio>
 #include <FL/Fl_Tabs.H>
 #include "MOOS/libMOOS/Utils/MOOSUtilityFunctions.h"
 
@@ -239,10 +241,12 @@ void CScopeTabPane::OnControlWidget(Fl_Widget* pWidget,int ID)
                     {
                         m_pPublishList->add(p->c_str());
                     }
+                    //sFocus is a client name taken from DB_CLIENTS, so its
+                    //length is chosen by whoever connected to the MOOSDB
                     static char sPubTxt[1024];
-                    sprintf(sPubTxt,"%s Publishes",sFocus.c_str());
+                    snprintf(sPubTxt,sizeof(sPubTxt),"%s Publishes",sFocus.c_str());
                     static char sSubTxt[1024];
-                    sprintf(sSubTxt,"%s Subscribes",sFocus.c_str());
+                    snprintf(sSubTxt,sizeof(sSubTxt),"%s Subscribes",sFocus.c_str());
 
                 }
                 m_pProcessList->checked(m_pProcessList->value(),m_ProcessOptions[GetFocusProcess()].m_bShow);
